@@ -172,7 +172,7 @@ def calc_data(pair, range=0.05, maxSize=32, minVolumePerc=0.01, ob_points=60):
     ob_ask = pd.DataFrame(columns=[TBL_PRICE, TBL_VOLUME, 'address', 'text'])
     ob_bid = pd.DataFrame(columns=[TBL_PRICE, TBL_VOLUME, 'address', 'text'])
 
-    # Following is creating a new tbl 'ob_bid' which contains the summed volume and adress-count from current price to target price
+    # Following is creating a new tbl 'ob_bid' which contains the summed volume and address-count from current price to target price
     i = 1
     last_ask = first_ask
     last_bid = first_ask
