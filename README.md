@@ -11,13 +11,9 @@
 
 ## Introduction
 
-Welcome! This is a Python-based Dash app meant to track whale activity in buy / sell walls on crypto-currency exchanges (presently just operational for GDAX, but more exchanges to come). This document aims to explain the purpose, functionality, and future of this project. Please do share this with your fellow coders / traders / crypto-aficionados, and contribute to the future of this project by calling out issues, requesting new features, and submitting pull requests to improve the app.
+Welcome! This is a Python-based Dash app that was built to track whale activity in buy / sell walls on crypto-currency exchanges (GDAX only). This document explains the purpose and functionality of the project.
 
-The newest version of this app is quite computationally intense, and as such, it is recommended that the new version be run locally pursuant to the instructions below. If this version gives you trouble at all, a less computationally-intense earlier version of the app can be found [at this commit version here](https://github.com/pmaji/crypto-whale-watching-app/commit/2b567987cb338802bc28702c96c22bde8d48d0c0). 
-
-If anyone has questions about the app, feel free to reach out to open an issue. 
-
-Scroll down to the How-To / User Guide section to learn more about how to run the app yourself. The most recent updates to the app include new features like an improved depth chart (shown in the screenshot below), as well as a side-menu that allows selective hiding / showing of various pairs of interest.
+The final version of the app included an improved depth chart (shown in the screenshot below), as well as a side-menu that allows selective hiding / showing of various pairs of interest.
 
 ![First UI View](https://raw.githubusercontent.com/pmaji/crypto-whale-watching-app/master/screenshots/improved_new_plots.JPG)
 
@@ -66,42 +62,12 @@ In the image above we are looking at a zoom-in on the chart of BTC/USD. The bubb
 
 In the image above we are looking at the chart for ETH/USD, hovering over a large ladder price-point whale. Here we can see that the tooltip calls out the total number of rungs on the ladder--7 orders of 50 ETH each--as well as the price range in which those orders are found--from $506.99 to $520.00--and the total market value of those orders (in this case $179,051.50). The thickness of the line is also proportional to the size of each rung on the order ladder.
 
-We cannot be as certain that ladder price-point whales are, in fact, individual whales, as it could just be a few people who place similar orders of identical size at different psychological modal points, but in most cases this is unlikely, and we leave it up to the user to make the ultimate determination as to whether or not they believe a particular order or set of orders to be a whale or not. That said, we do recognize that the ladder price-point whale methodology could perhaps be improved with variable controls, and we are actively looking into this along with other improvements. Our app only serves to provide the information, and to ascribe some semblance of a probability to the likelihood that an observation is a whale or not. 
+We cannot be as certain that ladder price-point whales are, in fact, individual whales, as it could just be a few people who place similar orders of identical size at different psychological modal points, but in most cases this is unlikely, and we leave it up to the user to make the ultimate determination as to whether or not they believe a particular order or set of orders to be a whale or not. That said, we do recognize that the ladder price-point whale methodology could perhaps be improved with variable controls, though this was never built. Our app only serves to provide the information, and to ascribe some semblance of a probability to the likelihood that an observation is a whale or not. 
 
-## How-To / User Guide (and a few more technical details)
+## Technical Details
 
-The present version tracks all major pairings (ETH/USD; ETH/BTC; BTC/USD; LTC/USD) but I can add more upon request. It is set to update every 5 seconds (to optimize load-time) but this can be changed easily in the code if you want to make the refreshes faster / slower. There are also buttons that allow the user to pause the automatic refresh ("Freeze all" / "Unfreeze all"), and hide any of the currency pairings that they do not wish to see displayed. The refresh-pausing functionality allows the user to preserve any zoom or limitation that they have selected via the Plotly viz. 
+The present version tracks all major pairings (ETH/USD; ETH/BTC; BTC/USD; LTC/USD) along with several EUR, GBP, and BCH pairs. It is set to update every 5 seconds (to optimize load-time) but this can be changed easily in the code if you want to make the refreshes faster / slower. There are also buttons that allow the user to pause the automatic refresh ("Freeze all" / "Unfreeze all"), and hide any of the currency pairings that they do not wish to see displayed. The refresh-pausing functionality allows the user to preserve any zoom or limitation that they have selected via the Plotly viz. 
 
 The size of each observation is determined algorithmically using a transformation of the square root of the volume of all orders at that particular price-point calibrated so that the bubbles never become unreasonably large or small. The color-coding allows for easy identification of whales, as described in the section above. 
 
 Note: all of these limitations--i.e. the volume minimum, the order book limitations, etc., are parameterized within the app.py code and thus can be easily changed if so desired.
-
-Anyone interested with Python 3.6 installed can download the app.py or clone the repo and run the app locally, just check to be sure you have the few required modules installed (I recommend [managing them within a virtual environment](https://packaging.python.org/guides/installing-using-pip-and-virtualenv/) created using conda or whatever other package manager you prefer). Once you have Python 3.6 installed, open up a Terminal and type:
-
-> pip install -r /path/to/requirements.txt
-
-Once its finished type:
-
-> python app.py
-
-Then open up your browser and type in the set of numbers that pop up in terminal, which should look similar to "127.0.0.1:8050".
-
-## Support Needed
-
-Below is a summary of the main needs that we have presently with which anyone can assist (this is a community project after all!):
-
-1. Technical assistance and ideation:
-
-     1. If you have coding experience, check out the code and issues tab and see if you can help with anything or propose new additions.
-     
-     2. If you want new features integrated or have any other ideas, open a new issue and I'll address it ASAP.
-
-2. Overall promotion:
-
-     1. Keep sharing with you friends / fellow traders / coders so that we can get more constructive feedback.
-     
-     2. **Consider starring us on GitHub** as a means of sharing this project with the broader community.
-
-## Contribution Rules
-
-All are welcome to contribute issues / pull-requests to the codebase. All I ask is that you include a detailed description of your contribution, that your code is thoroughly-commented, and that you test your contribution locally with the most recent version of the Master branch integrated prior to submitting the PR.
