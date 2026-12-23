@@ -1,8 +1,19 @@
+> [!WARNING]
+> **This project is archived and no longer works.** It is kept for reference only.
+>
+> - The Coinbase Pro (formerly GDAX) API it depends on has been shut down.
+> - The pinned dependencies conflict with each other, are outdated, and have known security vulnerabilities. Please do not install or deploy them.
+> - Pointing the code at Coinbase's current API is not enough: the order book stops updating after the first missed message while the on-screen clock keeps advancing, so the data looks live when it is not. Do not use it for trading decisions.
+>
+> Any donation addresses found in older versions are retired. Please do not send funds to them.
+>
+> Thank you to everyone who starred, forked, and contributed. The MIT license still applies, so you are welcome to fork it.
+
 ## Introduction
 
 Welcome! This is a Python-based Dash app meant to track whale activity in buy / sell walls on crypto-currency exchanges (presently just operational for GDAX, but more exchanges to come). This document aims to explain the purpose, functionality, and future of this project. Please do share this with your fellow coders / traders / crypto-aficionados, and contribute to the future of this project by calling out issues, requesting new features, and submitting pull requests to improve the app.
 
-The newest version of this app is quite computationally intense, and as such, it is recommended that the new version be run locally pursuant to the instructions below. If this version gives you trouble at all, a less computationally-intense earlier version of the app can be found [at this commit version here](https://github.com/pmaji/crypto-whale-watching-app/commit/2b567987cb338802bc28702c96c22bde8d48d0c0), and thanks to a generous member of the community, is [hosted online here](https://whales.cracklord.com/). 
+The newest version of this app is quite computationally intense, and as such, it is recommended that the new version be run locally pursuant to the instructions below. If this version gives you trouble at all, a less computationally-intense earlier version of the app can be found [at this commit version here](https://github.com/pmaji/crypto-whale-watching-app/commit/2b567987cb338802bc28702c96c22bde8d48d0c0). 
 
 If anyone has questions about the app, feel free to reach out to open an issue. 
 
